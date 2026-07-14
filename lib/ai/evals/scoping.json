@@ -1,0 +1,53 @@
+[
+	{
+		"id": "cryoem-kinase",
+		"input": {
+			"naturalLanguageDescription": "Need CryoEM on 5 samples of an Aurora-B kinase construct, ~62 kDa. Aiming for sub-3 Å resolution. Data back in under 3 weeks. Budget around $45K. US shipping only.",
+			"hintedCategory": "cryoem"
+		},
+		"expected": {
+			"experimentCategory": "cryoem",
+			"sampleCount": 5,
+			"minTimelineDays": 14,
+			"maxTimelineDays": 21,
+			"needsClarification": false,
+			"minConfidence": 70
+		}
+	},
+	{
+		"id": "xray-single",
+		"input": {
+			"naturalLanguageDescription": "We have a purified protein at 8 mg/mL and want a crystal structure. One sample. Looking for diffraction quality crystals; happy with sub-2.5 Å."
+		},
+		"expected": {
+			"experimentCategory": "xray_crystallography",
+			"sampleCount": 1,
+			"needsClarification": false,
+			"minConfidence": 65
+		}
+	},
+	{
+		"id": "nmr-hsqc",
+		"input": {
+			"naturalLanguageDescription": "Need 2D HSQC NMR on three 15N-labeled protein constructs. Standard backbone assignment. 600 MHz is fine. Two weeks if possible."
+		},
+		"expected": {
+			"experimentCategory": "nmr",
+			"sampleCount": 3,
+			"minTimelineDays": 10,
+			"maxTimelineDays": 16,
+			"needsClarification": false,
+			"minConfidence": 65
+		}
+	},
+	{
+		"id": "vague-clarify",
+		"input": {
+			"naturalLanguageDescription": "We want to study this protein."
+		},
+		"expected": {
+			"needsClarification": true,
+			"minClarificationQuestions": 1
+		}
+	}
+]

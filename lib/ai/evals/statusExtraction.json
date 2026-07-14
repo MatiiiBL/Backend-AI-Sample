@@ -1,0 +1,52 @@
+[
+	{
+		"id": "clean-in-progress",
+		"input": {
+			"rawEmailText": "Hi — quick update. We received the five Aurora-B samples on Monday and have grid prep underway. Krios time is locked for Thursday afternoon, so we should have data Friday.\n\nNo issues to flag. Will send the data dropbox link as soon as collection wraps.\n\n— NYSBC Cryo Core",
+			"spec": {
+				"experimentCategory": "cryoem",
+				"sampleType": "purified protein",
+				"sampleCount": 5
+			},
+			"providerName": "NYSBC Cryo Core"
+		},
+		"expected": {
+			"statusType": "in_progress",
+			"isBlocker": false,
+			"minConfidence": 60
+		}
+	},
+	{
+		"id": "blocker-mta",
+		"input": {
+			"rawEmailText": "Hi — we still don't have the countersigned MTA on our side. Legal flagged a clause about derivative materials yesterday and we can't accept the samples until that's resolved. Can your team get back to us on the redline by Friday? Otherwise we'll have to push the run by a week.\n\n— Stanford SBL",
+			"spec": {
+				"experimentCategory": "xray_crystallography",
+				"sampleType": "FYN kinase",
+				"sampleCount": 1
+			},
+			"providerName": "Stanford SBL"
+		},
+		"expected": {
+			"statusType": "blocker",
+			"isBlocker": true,
+			"minConfidence": 55
+		}
+	},
+	{
+		"id": "conversational-noise",
+		"input": {
+			"rawEmailText": "Hi! Hope your week's going well. Saw your team at the BIOPROCESS meeting last month — great talk on the kinase work. Let me know when you have time to grab a coffee, would love to compare notes on what you all are seeing with fragment screens lately.\n\n— Erin",
+			"spec": {
+				"experimentCategory": "cryoem",
+				"sampleType": "purified protein",
+				"sampleCount": 3
+			},
+			"providerName": "Francis NMR Facility"
+		},
+		"expected": {
+			"needsClarification": true,
+			"maxConfidence": 35
+		}
+	}
+]

@@ -1,0 +1,59 @@
+[
+	{
+		"id": "clean-structured",
+		"input": {
+			"rawEmailText": "Hi — happy to quote on this.\n\nFor 5 CryoEM samples (Aurora-B kinase, sub-3 Å), our standard rate is $9,200 per sample. Total: $46,000. Lead time is 14 days from sample receipt. Quote valid 30 days.\n\nWe'll need an MTA before shipment. Excludes downstream processing.\n\n— NYSBC Cryo Core",
+			"spec": {
+				"experimentCategory": "cryoem",
+				"sampleType": "purified protein",
+				"sampleCount": 5,
+				"budgetUsd": 50000
+			},
+			"providerName": "NYSBC Cryo Core"
+		},
+		"expected": {
+			"isRejection": false,
+			"totalUsd": 46000,
+			"minLeadTimeDays": 10,
+			"maxLeadTimeDays": 18,
+			"minLineItems": 1,
+			"minConfidence": 70
+		}
+	},
+	{
+		"id": "prose-quote",
+		"input": {
+			"rawEmailText": "Thanks for reaching out. We can run those 3 NMR HSQC experiments for you in about ten to twelve business days. Looking at your sample type our base rate runs about 4500 dollars each, so call it around fourteen thousand for the three. Quote good through end of June. Standard MTA applies.",
+			"spec": {
+				"experimentCategory": "nmr",
+				"sampleType": "15N-labeled protein",
+				"sampleCount": 3
+			},
+			"providerName": "Francis NMR Facility"
+		},
+		"expected": {
+			"isRejection": false,
+			"minTotalUsd": 13000,
+			"maxTotalUsd": 15000,
+			"minLeadTimeDays": 10,
+			"maxLeadTimeDays": 17,
+			"minConfidence": 50
+		}
+	},
+	{
+		"id": "rejection",
+		"input": {
+			"rawEmailText": "Hi — appreciate the inquiry but we don't run fragment screens at the scale you're describing. We're focused on de novo crystallography pipelines. You might try Hauptman-Woodward or Phaser Bio for this kind of work.\n\nBest of luck.",
+			"spec": {
+				"experimentCategory": "xray_crystallography",
+				"sampleType": "FYN kinase",
+				"sampleCount": 1
+			},
+			"providerName": "Stanford CryoEM"
+		},
+		"expected": {
+			"isRejection": true,
+			"minConfidence": 70
+		}
+	}
+]

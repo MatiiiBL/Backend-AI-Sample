@@ -1,0 +1,48 @@
+[
+	{
+		"id": "cryoem-tight-timeline",
+		"spec": {
+			"experimentCategory": "cryoem",
+			"sampleType": "purified protein",
+			"sampleCount": 5,
+			"targetResolution": "sub-3 Å",
+			"timelineDays": 14,
+			"budgetUsd": 50000,
+			"complianceFlags": []
+		},
+		"expected": {
+			"minRankings": 3,
+			"topProviderCategory": "cryoem",
+			"leadTimePreferenceDays": 14
+		}
+	},
+	{
+		"id": "xray-longer-window",
+		"spec": {
+			"experimentCategory": "xray_crystallography",
+			"sampleType": "purified kinase",
+			"sampleCount": 1,
+			"timelineDays": 42,
+			"budgetUsd": 25000,
+			"complianceFlags": []
+		},
+		"expected": {
+			"minRankings": 2,
+			"topProviderCategory": "xray_crystallography"
+		}
+	},
+	{
+		"id": "nmr-modest",
+		"spec": {
+			"experimentCategory": "nmr",
+			"sampleType": "15N-labeled protein construct",
+			"sampleCount": 3,
+			"timelineDays": 14,
+			"complianceFlags": []
+		},
+		"expected": {
+			"minRankings": 2,
+			"topProviderCategory": "nmr"
+		}
+	}
+]
