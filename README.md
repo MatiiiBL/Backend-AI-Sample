@@ -6,8 +6,8 @@ CROs and core facilities. A scientist describes the experiment in plain
 English; the app turns that into a spec, shortlists providers, drafts the
 request-for-quote emails and then reads the replies.
 
-This repo is a snapshot of `lib/ai/` and its eval tests, copied out of the
-full app in July 2026, to show how the LLM side is built: typed outputs,
+This repo is a copy of `lib/ai/` and its eval tests from the full app,
+committed here in July 2026, to show how the LLM side is built: typed outputs,
 versioned prompts, tracing and small eval sets. The rest of the app (database,
 UI, email plumbing) is private and isn't here, so this is code to read, not
 something you can run as is.
