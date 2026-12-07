@@ -53,17 +53,27 @@ How it's put together:
 
 ## Evals
 
-13 hand-written cases in `lib/ai/evals/` (scoping 4, sourcing 3, quote 3,
+13 cases in `lib/ai/evals/` (scoping 4, sourcing 3, quote 3,
 status 3), run by the Vitest files in `tests/ai/`. They call the real
 Anthropic API (sourcing also needs the provider database) and are skipped
 unless `FORVA_RUN_AI_EVALS=1` is set.
 
-The tests check individual fields, not whole outputs: category, sample count,
-status type, blocker and decline flags, quote totals within ±5%, lead-time,
-timeline and confidence bounds, rank values running 1..N, and every ranked
-provider coming from the candidate list. The sourcing dataset has a
-`topProviderCategory` field that the test never checks. No eval results are
-committed.
+The tests check individual fields against expected values or bounds, not whole
+outputs:
+
+- Scoping: category, sample count, timeline range, whether it asks for
+  clarification (with at least one question when it should), minimum
+  confidence.
+- Sourcing: a minimum number of ranked providers, ranks running 1..N, every
+  ranked provider coming from the candidate list, and in one case the top
+  pick's typical lead time being at most 1.5× a 14-day target.
+- Quote: decline flag, total (within ±5% of an expected figure, or inside a
+  range), lead-time range, at least one line item, minimum confidence.
+- Status: milestone, blocker flag, the `needs_clarification` text for an email
+  with no status in it, confidence bounds.
+
+The sourcing dataset has a `topProviderCategory` field that the test never
+checks. No eval results are committed.
 
 ## How to run
 
