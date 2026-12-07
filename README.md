@@ -38,8 +38,8 @@ How it's put together:
 
 ## What it doesn't do
 
-- No step lets the model call tools or loop. Sourcing is a database query followed
-  by one ranking call. The tool objects in `lib/ai/tools/` carry Zod
+- No step lets the model call tools or loop. Sourcing is a database query
+  followed by one ranking call. The tool objects in `lib/ai/tools/` carry Zod
   input/output schemas so they could be handed to an agent later, but their
   handlers don't validate against them and are called directly from code
   (`sendRfq` and `linkEln` have no caller in this repo). Some comments in the
