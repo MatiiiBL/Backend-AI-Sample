@@ -90,7 +90,9 @@ aren't included:
 To reuse it, put `lib/` and `tests/` in a TypeScript project with an `@/*`
 alias pointing at the project root (in `tsconfig.json`, and resolved by
 Vitest too), provide those modules, and install `ai`, `@ai-sdk/anthropic`,
-`zod` (imported as `zod/v4`), `langfuse`, `drizzle-orm` and `vitest`. With
+`zod` (imported as `zod/v4`), `langfuse`, `drizzle-orm` and `vitest`. The
+full app used `ai` 6, `@ai-sdk/anthropic` 3, `zod` 4, `langfuse` 3,
+`drizzle-orm` 0.45 and Vitest 4; other major versions may need changes. With
 `ANTHROPIC_API_KEY`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and
 `LANGFUSE_HOST` set, run from the project root:
 
